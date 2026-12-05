@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NameStake — Post your shortlist. The crowd bets on what you'll pick.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">NameStake</a>
+  <nav>
+    <a href="#/">Markets</a>
+    <a href="#/create">Host a market</a>
+    <a href="#/mine">My stakes</a>
+  </nav>
+  <div class="wallet-box">
+    <span id="net-badge" class="badge">devnet</span>
+    <button id="connect-btn">Connect wallet</button>
+  </div>
+</header>
+
+<main id="app">
+  <section class="hero">
+    <h1>Post your shortlist.<br>The crowd bets on what you'll pick.</h1>
+    <p class="lede">
+      A founder naming a product, a band naming an album, parents naming
+      a baby: the host posts the real shortlist, the crowd stakes SOL on
+      the name they will actually choose, and the host reveals the pick.
+      Winners split the losers' stakes. The host is the resolver. There
+      is no oracle.
+    </p>
+    <p class="fineprint">
+      Live on Solana devnet. Stakes are devnet SOL (no real value).
+      Shortlists are hash-committed on-chain at creation, hosts cannot
+      stake in their own market, and a host who never reveals forfeits
+      their bond to the stakers.
+    </p>
+  </section>
+  <div id="view"><p class="loading">Loading markets from devnet…</p></div>
+</main>
+
+<footer>
+  <p>
+    Program
+    <a id="program-link" target="_blank" rel="noopener"></a>
+    · Built for the Solana Foundation Perps &amp; Prediction Markets Hackathon.
+  </p>
+</footer>
+
+<script src="https://unpkg.com/buffer@6.0.3/index.js"></script>
+<script>window.Buffer = window.Buffer || window.buffer.Buffer;</script>
+<script src="https://unpkg.com/@solana/web3.js@1.98.4/lib/index.iife.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
