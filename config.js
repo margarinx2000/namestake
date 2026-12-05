@@ -6,6 +6,17 @@ window.NAMESTAKE_CONFIG = {
   rpc: "https://api.devnet.solana.com",
   cluster: "devnet",
   seededMarkets: [
-    // filled in after the Day-2 seeding run
+    {
+      address: "3EQ7pWzfF2J9WgSBHo9vzDUv4W55dDjW51JGC1Wp8tCY",
+      title: "A founder names her delivery app for neighbourhood shops",
+    },
+    {
+      address: "5areh2erQjcthfoxR1uuE1W5EotiT7kQiwWmxXxHVFuk",
+      title: "An indie band names its second album",
+    },
+    {
+      address: "DP5FP9RYxdCV3C1mVdzrQc3shCpoA6yXNqiVg6iKxq9e",
+      title: "New parents pick a name for their daughter",
+    },
   ],
 };
