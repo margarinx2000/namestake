@@ -1,0 +1,709 @@
+{
+  "address": "9GViqagh1sy9hq6oUe6XMY8S6LJLFT9muH3gCdMEDAoY",
+  "metadata": {
+    "name": "namestake",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "NameStake — the crowd stakes on which name the host will pick; the host reveals and resolves"
+  },
+  "instructions": [
+    {
+      "name": "claim",
+      "docs": [
+        "Claim after a reveal. A backer of the winning option receives",
+        "their winning stake back in full plus a pro-rata share of the",
+        "net losers' pool (losers' pool minus the host fee). Shares are",
+        "floored per claim, except the final winner claim, which takes",
+        "the exact remainder, so total winner payouts always equal",
+        "(total pool - fee) to the lamport and no dust is stranded.",
+        "",
+        "Special case: if the revealed winning option has zero backers,",
+        "there is nobody to redistribute to, so every staker instead",
+        "claims a full refund of all their stakes here (the host fee is",
+        "zero in that case; the host still recovers the bond via",
+        "claim_host)."
+      ],
+      "discriminator": [
+        62,
+        198,
+        214,
+        193,
+        213,
+        159,
+        108,
+        210
+      ],
+      "accounts": [
+        {
+          "name": "staker",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "staker"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claim_host",
+      "docs": [
+        "Host settlement. After a reveal: the host takes the fee plus",
+        "their bond back. After an expiry in which nobody staked at all,",
+        "there are no stakers to forfeit the bond to, so the host takes",
+        "the bond back (fee is zero). In every other state this fails:",
+        "in particular, after a no-reveal expiry with stakes present the",
+        "bond belongs to the stakers and the host cannot reclaim it."
+      ],
+      "discriminator": [
+        185,
+        238,
+        126,
+        28,
+        44,
+        247,
+        142,
+        209
+      ],
+      "accounts": [
+        {
+          "name": "host",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claim_refund",
+      "docs": [
+        "Refund after a no-reveal expiry: the staker gets every stake",
+        "back in full, plus a pro-rata share of the forfeited host bond",
+        "(share proportional to their stake over the total pool). Bond",
+        "shares are floored per claim except the final refund, which",
+        "takes the exact remainder of the bond."
+      ],
+      "discriminator": [
+        15,
+        16,
+        30,
+        161,
+        255,
+        228,
+        97,
+        60
+      ],
+      "accounts": [
+        {
+          "name": "staker",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "staker"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_market",
+      "docs": [
+        "Create a market. The host posts the shortlist labels, the hash",
+        "commitment of the canonical shortlist (verified here against the",
+        "labels, so the displayed list is bound from day one), the reveal",
+        "deadline (longstop), the host fee in bps of the losers' pool, and",
+        "a SOL bond that is forfeited to stakers if the host never reveals."
+      ],
+      "discriminator": [
+        103,
+        226,
+        97,
+        235,
+        200,
+        188,
+        251,
+        254
+      ],
+      "accounts": [
+        {
+          "name": "host",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "host"
+              },
+              {
+                "kind": "arg",
+                "path": "market_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "market_id",
+          "type": "u64"
+        },
+        {
+          "name": "options",
+          "type": {
+            "vec": "string"
+          }
+        },
+        {
+          "name": "commitment",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "reveal_deadline",
+          "type": "i64"
+        },
+        {
+          "name": "fee_bps",
+          "type": "u16"
+        },
+        {
+          "name": "bond_lamports",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "expire",
+      "docs": [
+        "Mark a market expired once the deadline has passed with no",
+        "reveal. Permissionless. (claim_refund also performs this",
+        "transition itself, so calling expire first is optional.)"
+      ],
+      "discriminator": [
+        243,
+        83,
+        205,
+        58,
+        57,
+        201,
+        247,
+        146
+      ],
+      "accounts": [
+        {
+          "name": "market",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "reveal",
+      "docs": [
+        "Reveal: the host re-presents the full shortlist (it must hash to",
+        "the commitment) and picks the winning option. Allowed up to and",
+        "including the deadline second. Fixes the host fee: fee_bps of the",
+        "losers' pool, floored."
+      ],
+      "discriminator": [
+        9,
+        35,
+        59,
+        190,
+        167,
+        249,
+        76,
+        115
+      ],
+      "accounts": [
+        {
+          "name": "host",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "options",
+          "type": {
+            "vec": "string"
+          }
+        },
+        {
+          "name": "winning_index",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "stake",
+      "docs": [
+        "Stake SOL on one option. One wallet may back several options",
+        "(one Position per wallet per market, amounts tracked per option).",
+        "The host is barred from staking in their own market. Staking is",
+        "open strictly before the reveal deadline."
+      ],
+      "discriminator": [
+        206,
+        176,
+        202,
+        18,
+        200,
+        209,
+        179,
+        108
+      ],
+      "accounts": [
+        {
+          "name": "staker",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "staker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "option_index",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Market",
+      "discriminator": [
+        219,
+        190,
+        213,
+        55,
+        0,
+        227,
+        198,
+        154
+      ]
+    },
+    {
+      "name": "Position",
+      "discriminator": [
+        170,
+        188,
+        143,
+        228,
+        122,
+        64,
+        247,
+        208
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidOptionCount",
+      "msg": "A market needs between 2 and 8 options"
+    },
+    {
+      "code": 6001,
+      "name": "EmptyLabel",
+      "msg": "Option labels cannot be empty"
+    },
+    {
+      "code": 6002,
+      "name": "LabelTooLong",
+      "msg": "Option labels are capped at 32 bytes"
+    },
+    {
+      "code": 6003,
+      "name": "FeeTooHigh",
+      "msg": "Host fee exceeds the 1000 bps cap"
+    },
+    {
+      "code": 6004,
+      "name": "DeadlineNotInFuture",
+      "msg": "Reveal deadline must be in the future"
+    },
+    {
+      "code": 6005,
+      "name": "ZeroBond",
+      "msg": "A bond of at least 1 lamport is required"
+    },
+    {
+      "code": 6006,
+      "name": "CommitmentMismatch",
+      "msg": "Shortlist does not hash to the commitment"
+    },
+    {
+      "code": 6007,
+      "name": "MarketNotOpen",
+      "msg": "Market is not open"
+    },
+    {
+      "code": 6008,
+      "name": "StakingClosed",
+      "msg": "Staking closed at the reveal deadline"
+    },
+    {
+      "code": 6009,
+      "name": "HostCannotStake",
+      "msg": "The host cannot stake in their own market"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidOptionIndex",
+      "msg": "Option index out of range"
+    },
+    {
+      "code": 6011,
+      "name": "ZeroAmount",
+      "msg": "Stake amount must be positive"
+    },
+    {
+      "code": 6012,
+      "name": "NotHost",
+      "msg": "Only the host can do this"
+    },
+    {
+      "code": 6013,
+      "name": "NotRevealed",
+      "msg": "Market has not been revealed"
+    },
+    {
+      "code": 6014,
+      "name": "RevealTooLate",
+      "msg": "Reveal deadline has passed"
+    },
+    {
+      "code": 6015,
+      "name": "NothingToClaim",
+      "msg": "Nothing to claim for this position"
+    },
+    {
+      "code": 6016,
+      "name": "AlreadyClaimed",
+      "msg": "Position already claimed"
+    },
+    {
+      "code": 6017,
+      "name": "AlreadyRefunded",
+      "msg": "Position already refunded"
+    },
+    {
+      "code": 6018,
+      "name": "RefundNotAvailable",
+      "msg": "Refunds are not available for this market"
+    },
+    {
+      "code": 6019,
+      "name": "MarketNotExpired",
+      "msg": "Deadline has not passed yet"
+    },
+    {
+      "code": 6020,
+      "name": "AlreadySettled",
+      "msg": "Host has already settled"
+    },
+    {
+      "code": 6021,
+      "name": "HostCannotClaim",
+      "msg": "Host cannot claim in this market state"
+    },
+    {
+      "code": 6022,
+      "name": "PositionMismatch",
+      "msg": "Position does not belong to this staker and market"
+    },
+    {
+      "code": 6023,
+      "name": "AccountingOverflow",
+      "msg": "Accounting overflow"
+    }
+  ],
+  "types": [
+    {
+      "name": "Market",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "host",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_id",
+            "type": "u64"
+          },
+          {
+            "name": "commitment",
+            "docs": [
+              "SHA-256 of the canonical shortlist encoding (see",
+              "`shortlist_commitment`)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "options",
+            "type": {
+              "vec": "string"
+            }
+          },
+          {
+            "name": "fee_bps",
+            "docs": [
+              "Host fee, basis points of the losers' pool only."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "reveal_deadline",
+            "docs": [
+              "Longstop: staking requires now < deadline; reveal requires",
+              "now <= deadline; refunds require now > deadline."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "bond_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "total_pool",
+            "type": "u64"
+          },
+          {
+            "name": "option_totals",
+            "type": {
+              "array": [
+                "u64",
+                8
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "type": "u8"
+          },
+          {
+            "name": "winning_option",
+            "type": "u8"
+          },
+          {
+            "name": "fee_amount",
+            "docs": [
+              "Fixed at reveal: floor(losers_pool * fee_bps / 10_000)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "winners_claimed_stake",
+            "docs": [
+              "Settlement accounting (see claim / claim_refund docs)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "winnings_paid",
+            "type": "u64"
+          },
+          {
+            "name": "refunded_stake",
+            "type": "u64"
+          },
+          {
+            "name": "bond_paid",
+            "type": "u64"
+          },
+          {
+            "name": "host_settled",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Position",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "staker",
+            "type": "pubkey"
+          },
+          {
+            "name": "amounts",
+            "docs": [
+              "Stake per option index."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                8
+              ]
+            }
+          },
+          {
+            "name": "total",
+            "type": "u64"
+          },
+          {
+            "name": "claimed",
+            "type": "bool"
+          },
+          {
+            "name": "refunded",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
