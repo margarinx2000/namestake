@@ -59,13 +59,15 @@ Seeded markets, all live on devnet:
 
 | Market | Options | Pool | Deadline (UTC) |
 |---|---|---|---|
-| Founder names a delivery app: [3EQ7pWzfF2J9WgSBHo9vzDUv4W55dDjW51JGC1Wp8tCY](https://explorer.solana.com/address/3EQ7pWzfF2J9WgSBHo9vzDUv4W55dDjW51JGC1Wp8tCY?cluster=devnet) | KirimKilat, WarungLink, TokoGo | 1.20 SOL | 8 Dec 2026, 15:00 |
+| Founder names a parcel-delivery startup: [JBBPQors2pmVnhyCF5wbibzyBA8U3TkVbLeDrLYahBU](https://explorer.solana.com/address/JBBPQors2pmVnhyCF5wbibzyBA8U3TkVbLeDrLYahBU?cluster=devnet) | SwiftHaul, QuickCrate, ZipParcel | 1.25 SOL | 10 Dec 2026, 15:00 |
 | Band names an album: [5areh2erQjcthfoxR1uuE1W5EotiT7kQiwWmxXxHVFuk](https://explorer.solana.com/address/5areh2erQjcthfoxR1uuE1W5EotiT7kQiwWmxXxHVFuk?cluster=devnet) | Midnight Static, Glass Orchard, Velvet Circuit, Slow Parade | 1.20 SOL | 9 Dec 2026, 13:03 |
-| Parents name a daughter: [DP5FP9RYxdCV3C1mVdzrQc3shCpoA6yXNqiVg6iKxq9e](https://explorer.solana.com/address/DP5FP9RYxdCV3C1mVdzrQc3shCpoA6yXNqiVg6iKxq9e?cluster=devnet) | Kirana, Bima, Laras | 0.80 SOL | 10 Dec 2026, 13:03 |
+| Coffee stall names a new drink: [8coZBB4qCbCGqLa2zJ2UCgAVtobapgz42Ku5ANMZW34E](https://explorer.solana.com/address/8coZBB4qCbCGqLa2zJ2UCgAVtobapgz42Ku5ANMZW34E?cluster=devnet) | Morning Roast, Velvet Bean, Copper Cup | 0 SOL | 10 Dec 2026, 15:00 |
 
-A fourth market was created, staked, revealed and fully claimed as
-an end-to-end proof on devnet:
+Two earlier markets were created, staked, revealed and fully
+claimed as end-to-end proofs on devnet:
 [2JUWHz4jfiKMxnyawydPZSgYnowiamqcyYaiwXMmxe8J](https://explorer.solana.com/address/2JUWHz4jfiKMxnyawydPZSgYnowiamqcyYaiwXMmxe8J?cluster=devnet)
+and
+[3EQ7pWzfF2J9WgSBHo9vzDUv4W55dDjW51JGC1Wp8tCY](https://explorer.solana.com/address/3EQ7pWzfF2J9WgSBHo9vzDUv4W55dDjW51JGC1Wp8tCY?cluster=devnet).
 
 ## Program source
 
